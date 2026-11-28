@@ -1,107 +1,167 @@
-# 📚 Base de Conhecimento
+# VITE Knowledge Base
 
-Uma base de FAQ interna para times, onde qualquer pessoa pode consultar as respostas para as dúvidas mais comuns da empresa e o time mantém o conteúdo sempre atualizado.
+An internal knowledge base designed to help teams centralize information, document common questions, and make company knowledge easily accessible.
 
-A leitura é livre, sem precisar de login. Criar, editar e organizar as FAQs fica com as pessoas do time, e um Admin gerencia quem tem acesso.
+The platform allows anyone to browse and search for answers without signing in, while authorized team members can create, edit, and organize FAQs. Administrators have additional tools to manage users, permissions, and platform activity.
 
-## ✨ O que o projeto faz
+**[Live Demo](https://vite-knowledge-base-sigma.vercel.app/)** · **[GitHub Repository](https://github.com/LucasViniciusBermudes/VITE-Knowledge-Base)**
 
-- 🔎 **Busca e navegação por categorias**, para encontrar respostas rápido.
-- ✍️ **Editor de FAQs** com negrito, itálico, código, listas, links e imagens, com pré-visualização.
-- 📎 **Anexos e imagens** dentro das respostas.
-- 🏷️ **Categorias e tags** criadas na hora, cada categoria com sua cor.
-- ⭐ **Favoritos e FAQs fixadas** no topo para o que é mais importante.
-- 👁️ **Contador de visualizações**, para saber o que o time mais consulta.
-- 🔗 **Link direto** para cada FAQ, fácil de compartilhar.
-- 📤 **Exportar e importar** a base inteira em JSON.
-- 🌗 **Tema claro e escuro** e layout que funciona bem no celular.
-- 🔑 **Login por nome de usuário**, com papéis de Admin e Membro.
-- 🛡️ **Gerenciamento de usuários** pelo Admin: criar contas, trocar senhas e definir papéis.
-- 📜 **Registro de atividade**, mostrando quem criou, editou ou excluiu cada coisa.
+## Features
 
-## 🛠️ Tecnologias
+- **Knowledge Base:** Browse and search FAQs organized by categories and tags.
+- **Rich Text Editor:** Create and edit articles with formatting, code blocks, lists, links, and images.
+- **File Attachments:** Add images and attachments to knowledge base articles.
+- **Category Management:** Create categories dynamically and customize their colors.
+- **Favorites and Pinned Articles:** Save important content and highlight frequently accessed information.
+- **View Tracking:** Track article views to identify the most consulted content.
+- **Direct Links:** Share individual FAQ pages through dedicated URLs.
+- **Data Import and Export:** Import and export the knowledge base in JSON format.
+- **User Authentication:** Sign in using a username and password.
+- **Role-Based Access:** Separate permissions between Admin and Member accounts.
+- **User Management:** Administrators can create accounts, reset passwords, and manage user roles.
+- **Activity Log:** Keep track of content creation, updates, and deletions.
+- **Responsive Interface:** Support desktop and mobile devices with light and dark themes.
 
-- [React](https://react.dev) + [Vite](https://vitejs.dev) no front-end
-- [Supabase](https://supabase.com) para banco de dados, login, armazenamento de arquivos e Edge Function
-- [Vercel](https://vercel.com) para hospedagem
+## Tech Stack
 
-## 🚀 Como rodar
+| Technology | Purpose |
+|---|---|
+| React 18 | User interface |
+| Vite 5 | Development server and build tool |
+| React Router DOM | Client-side routing |
+| Supabase | Database, authentication, and file storage |
+| Supabase Edge Functions | Administrative user management |
+| Vercel | Deployment and hosting |
 
-### Pré-requisitos
+## Getting Started
 
-- [Node.js](https://nodejs.org) (versão LTS)
-- Um projeto no [Supabase](https://supabase.com)
+### Prerequisites
 
-### 1. Clone e instale
+- [Node.js](https://nodejs.org/) (LTS recommended)
+- A [Supabase](https://supabase.com/) project
+- [Supabase CLI](https://supabase.com/docs/guides/cli)
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/LucasViniciusBermudes/VITE-Knowledge-Base.git
+
 cd VITE-Knowledge-Base
+
 npm install
 ```
 
-### 2. Prepare o banco no Supabase
+### 2. Configure Supabase
 
-No **SQL Editor** do seu projeto, rode os scripts que estão na raiz do repositório, nesta ordem:
+Open the SQL Editor in your Supabase project and execute the SQL scripts in the following order:
 
-1. `setup.sql`: cria a tabela de FAQs, as regras de segurança, o espaço para anexos e algumas FAQs de exemplo.
-2. `setup-users.sql`: cria os perfis de usuário e os papéis de Admin e Membro.
+1. `setup.sql` — Creates the FAQ database structure, security policies, storage configuration, and sample content.
+2. `setup-users.sql` — Sets up user profiles and the Admin and Member roles.
 
-Depois publique a função que gerencia as contas:
+### 3. Deploy the Edge Function
+
+Authenticate with the Supabase CLI and link your local project:
 
 ```bash
 npx supabase login
-npx supabase link --project-ref SEU-PROJECT-REF
+
+npx supabase link --project-ref YOUR_PROJECT_REF
+```
+
+Deploy the administrative user management function:
+
+```bash
 npx supabase functions deploy admin-users
 ```
 
-### 3. Configure o `.env`
+### 4. Configure environment variables
 
-Crie um arquivo `.env` na raiz do projeto com os dados do seu Supabase (em *Project Settings → API Keys* e *Data API*):
+Create a `.env` file in the project root:
 
+```env
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-supabase-publishable-key
+VITE_LOGIN_EMAIL_DOMAIN=kb.yourdomain
 ```
-VITE_SUPABASE_URL=https://seu-projeto.supabase.co
-VITE_SUPABASE_ANON_KEY=sua-chave-publishable
-VITE_LOGIN_EMAIL_DOMAIN=kb.seudominio
-```
 
-O `VITE_LOGIN_EMAIL_DOMAIN` é um domínio fictício usado para as contas que entram só com nome de usuário, como a do Admin. Ele não precisa existir.
+Replace the values with your Supabase project credentials.
 
-### 4. Rode
+`VITE_LOGIN_EMAIL_DOMAIN` is a virtual email domain used to support username-based authentication. It does not need to be a registered domain.
+
+### 5. Start the development server
 
 ```bash
 npm run dev
 ```
 
-Abra `http://localhost:5173` no navegador. Se algo estiver faltando na configuração, o próprio app mostra uma tela explicando o que fazer.
+Open the local URL provided by Vite, usually:
 
-### Primeiro acesso
-
-Para entrar como Admin, crie a conta `admin@kb.seudominio` em *Authentication → Users* no Supabase (marcando **Auto Confirm User**) e rode no SQL Editor:
-
-```sql
-update public.profiles set role = 'admin' where username = 'admin';
+```text
+http://localhost:5173
 ```
 
-Depois é só entrar no app digitando `admin` e a senha, e criar as contas do time pela tela de Usuários.
+### 6. Create the first administrator
 
-## 📦 Build e deploy
+In your Supabase dashboard:
+
+1. Open **Authentication → Users**.
+2. Create a user with the email `admin@kb.yourdomain`.
+3. Enable **Auto Confirm User**.
+4. Open the SQL Editor and execute:
+
+```sql
+UPDATE public.profiles
+SET role = 'admin'
+WHERE username = 'admin';
+```
+
+You can now sign in using the username `admin` and the password assigned during account creation.
+
+Once logged in, the administrator can create and manage team accounts through the user management interface.
+
+## Build and Deployment
+
+Generate the production build:
 
 ```bash
 npm run build
 ```
 
-Gera a versão de produção na pasta `dist/`. Na Vercel, basta importar o repositório e cadastrar as mesmas variáveis do `.env` em *Settings → Environment Variables*. O `vercel.json` já vem configurado para as rotas do app.
+Preview the production build locally:
 
-## 📁 Estrutura
+```bash
+npm run preview
+```
 
+The optimized application is generated in the `dist/` directory.
+
+To deploy with Vercel:
+
+1. Import the GitHub repository into Vercel.
+2. Configure the same environment variables used in your local `.env` file.
+3. Deploy the application.
+
+The repository includes a `vercel.json` configuration for application routing.
+
+## Project Structure
+
+```text
+VITE-Knowledge-Base/
+├── public/
+├── src/
+│   ├── components/
+│   ├── context/
+│   └── lib/
+├── supabase/
+│   └── functions/
+│       └── admin-users/
+├── setup.sql
+├── setup-users.sql
+├── vite.config.js
+├── vercel.json
+└── package.json
 ```
-src/
-  components/    telas e componentes da interface
-  context/       estado global do app
-  lib/           funções auxiliares e cliente do Supabase
-supabase/
-  functions/     Edge Function de gerenciamento de usuários
-setup.sql        estrutura do banco
-setup-users.sql  usuários e papéis
-```
+
+## License
+
+This project is available as a public repository for learning and portfolio purposes.
